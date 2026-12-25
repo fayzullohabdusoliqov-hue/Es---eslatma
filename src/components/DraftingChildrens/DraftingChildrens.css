@@ -1,0 +1,102 @@
+.drafting__detail {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.drafting__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 20px;
+
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    color: var(--text-primary);
+    font-size: 15px;
+    transition: var(--transition);
+}
+.drafting__item:hover {
+    border-color: var(--primary);
+    background: #eeedff;
+}
+.detail__content{
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+}
+.detail_index{
+    background: var(--info);
+    color: white;
+    width: 50px;
+    height: 50px;
+    border: 2px solid var(--border-color);
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: larger;
+    font-weight: 800;
+}
+.detail_strong{
+    background: var(--info);
+    color: white;
+    height: 50px;
+    padding: 0 20px;
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: larger;
+}
+.detail__btns{
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+.detail_btn{
+    padding: 8px 20px;
+    border-radius: 8px;
+    border: 2px solid var(--border-color);
+    color:white;
+    box-shadow: var(--shadow);
+    outline: none;
+}
+.detail_btn:nth-child(1){
+    background: var(--info);
+}
+.detail_btn:nth-child(2){
+    background: var(--warning);
+}
+.detail_btn:nth-child(3){
+    background: var(--danger);
+}
+.detail__btn{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+.drafting_delete-page{
+    background: var(--danger);
+    border: 2px solid var(--border-color);
+    color: white;
+    width: 50%;
+    height: 45px;
+    border-radius: 15px;
+}
+.drafting_patch-page{
+    background: var(--warning);
+    border: 2px solid var(--border-color);
+    color: white;
+    width: 50%;
+    height: 45px;
+    border-radius: 15px;
+}

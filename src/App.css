@@ -1,0 +1,56 @@
+:root {
+    /* Butun sahifa foni */
+    --bg-primary: #f5f6fa;
+    /* Card, modal, sidebar, header */
+    --bg-secondary: #ffffff;
+    /* kichik ichki bloklar */
+    --bg-tertiary: #eaecf2;
+
+    /* Asosiy sarlavha va matnlar */
+    --text-primary: #171923;
+    /* Izohlar, ikkilamchi matnlar */
+    --text-secondary: #777d8c;
+
+    /* asosiy button, active menu, link. */
+    --primary: #6c63ff;
+    /* button ustiga sichqoncha olib borilganda. */
+    --primary-hover: #574fe6;
+    /* qo'shimcha aksent ranglar. */
+    --secondary: #00b894;
+    --success: #00b894;
+    --warning: #fdcb6e;
+    --danger: #ff6b6b;
+    --info: #74b9ff;
+
+    --border-color: #e5e7ed;
+    /* kichik card va buttonlar. */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+    /* modal, dropdown va katta cardlar. */
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body{
+    background: var(--bg-primary);
+    font-family: 'Montserrat' ;
+}
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+ul, ol{
+    list-style: none;
+}
+a{
+    text-decoration: none;
+}
+button{
+    cursor: pointer;
+}
+h1, h2, h3, h4, h5, h6{
+    color: var(--text-primary);
+}
+p{
+    color: var(--text-secondary);
+}
