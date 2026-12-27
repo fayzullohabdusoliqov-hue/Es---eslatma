@@ -1,56 +1,245 @@
 :root {
+    color-scheme: dark;
+
     /* Butun sahifa foni */
-    --bg-primary: #f5f6fa;
+    --bg-primary: #0d1014;
     /* Card, modal, sidebar, header */
-    --bg-secondary: #ffffff;
+    --bg-secondary: #151a21;
     /* kichik ichki bloklar */
-    --bg-tertiary: #eaecf2;
+    --bg-tertiary: #1e242d;
 
     /* Asosiy sarlavha va matnlar */
-    --text-primary: #171923;
+    --text-primary: #e4e8ee;
     /* Izohlar, ikkilamchi matnlar */
-    --text-secondary: #777d8c;
+    --text-secondary: #97a1af;
 
     /* asosiy button, active menu, link. */
-    --primary: #6c63ff;
+    --primary: #6c2efe;
     /* button ustiga sichqoncha olib borilganda. */
-    --primary-hover: #574fe6;
+    --primary-hover: #8bb0ef;
+    /* asosiy rangning och (fon uchun) ko'rinishi */
+    --primary-soft: rgba(111, 155, 232, 0.14);
+    /* rangli (to'ldirilgan) tugma ustidagi yozuv */
+    --on-accent: #0d1014;
     /* qo'shimcha aksent ranglar. */
-    --secondary: #8EBDB0;
-    --success: #8EBDB0;
-    --warning: #DCCB9B;
-    --danger: #D99A9A;
-    --info: #9CBBD3;
+    --secondary: #3f5f96;
+    --success: #6fbf9d;
+    --warning: #d9b062;
+    --danger: #e08a88;
+    --info: #74b3d6;
+    /* aksent ranglarning och ko'rinishlari */
+    --success-soft: rgba(111, 191, 157, 0.14);
+    --warning-soft: rgba(217, 176, 98, 0.14);
+    --danger-soft: rgba(224, 138, 136, 0.14);
+    --info-soft: rgba(116, 179, 214, 0.14);
 
-    --border-color: #e5e7ed;
+    --border-color: #272e39;
     /* kichik card va buttonlar. */
-    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
     /* modal, dropdown va katta cardlar. */
-    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
-    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.45);
+    --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
 }
 
-body{
-    background: var(--bg-primary);
-    font-family: 'Montserrat' ;
-}
 *{
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+}
+html{
+    height: 100%;
+}
+body{
+    height: 100%;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
 }
 ul, ol{
     list-style: none;
 }
 a{
     text-decoration: none;
+    color: inherit;
 }
 button{
     cursor: pointer;
+    font-family: inherit;
+}
+input, select, textarea{
+    font-family: inherit;
 }
 h1, h2, h3, h4, h5, h6{
     color: var(--text-primary);
 }
 p{
     color: var(--text-secondary);
+}
+:focus-visible{
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* ===== Umumiy modal va formalar (Eslatma va Maqsad qismlari uchun) ===== */
+.forms {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(3px);
+}
+.form__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+.form_title {
+    color: var(--text-primary);
+    font-size: 19px;
+    font-weight: 700;
+}
+.form_close {
+    flex: 0 0 auto;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+    font-size: 22px;
+    line-height: 1;
+    transition: var(--transition);
+}
+.form_close:hover {
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+.form__body {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+.form_label {
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 600;
+}
+.form_input,
+.form_select {
+    width: 100%;
+    height: 46px;
+    padding: 0 13px;
+    outline: none;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 14px;
+    transition: var(--transition);
+}
+.form_textarea {
+    width: 100%;
+    min-height: 150px;
+    padding: 13px;
+    resize: vertical;
+    outline: none;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    transition: var(--transition);
+}
+.form_input:focus,
+.form_select:focus,
+.form_textarea:focus {
+    border-color: var(--primary);
+    background: var(--bg-secondary);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+}
+.form_select {
+    cursor: pointer;
+}
+.form_option {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+}
+.form_btn,
+.form_btn-active {
+    width: fit-content;
+    max-width: 100%;
+    padding: 10px 16px;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+.form_btn {
+    background: var(--bg-tertiary);
+    color: var(--primary);
+}
+.form_btn:hover {
+    background: var(--primary-soft);
+}
+.form_btn-active {
+    background: var(--primary);
+    color: var(--on-accent);
+}
+.form_submit,
+.submit_btn {
+    width: 100%;
+    height: 46px;
+    margin-top: 22px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: var(--primary);
+    color: var(--on-accent);
+    font-size: 14px;
+    font-weight: 700;
+    transition: var(--transition);
+}
+.form_submit:hover,
+.submit_btn:hover {
+    background: var(--primary-hover);
+}
+.form_submit:active,
+.submit_btn:active,
+.form_btn:active {
+    transform: scale(0.98);
+}
+
+/* Telefon: iPhone'da yozish paytida ekran kattalashib ketmasligi uchun 16px */
+@media (max-width: 768px) {
+    .forms {
+        padding: 12px;
+        align-items: flex-end;
+    }
+    .form_input,
+    .form_select,
+    .form_textarea {
+        font-size: 16px;
+    }
+    .form_title {
+        font-size: 17px;
+    }
 }

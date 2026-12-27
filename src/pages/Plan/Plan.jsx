@@ -153,7 +153,7 @@ function Plan(){
         setIsOpenModal(false)
       }}>
         <div className="form__head">
-          <h2 className="form_title">Reja Q'shing</h2>
+          <h2 className="form_title">Reja qo'shing</h2>
           <button className="form_close" onClick={(evt) => {
             evt.preventDefault()
             setIsOpenModal(false)
@@ -161,7 +161,7 @@ function Plan(){
         </div>
         <div className="form__body">
           <label htmlFor="plan" className="form_label">Rejangizni kiriting:</label>
-          <input id='plan' type="text" ref={plan} className="form_input"/>
+          <input id='plan' type="text" ref={plan} className="form_input" autoFocus/>
         </div>
         <button className="submit_btn">Qo'shish</button>
       </form>

@@ -243,10 +243,10 @@ ${data.drafting}`
             />
           ))}
         </div>
-        <button className="drafting__add" onClick={(evt) => {
+        <button className="drafting__add" aria-label="Eslatma qo'shish" onClick={(evt) => {
           evt.preventDefault()
           setIsOpenModal(true)
-        }}>Eslatma qo'shish</button>
+        }}><span className="drafting__add-plus">+</span><span className="drafting__add-text">Eslatma qo'shish</span></button>
       </div>
       <div className="drafting__body">
         <DraftingChildrens firebaseKey={firebaseKey}/>

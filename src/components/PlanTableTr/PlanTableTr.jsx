@@ -31,14 +31,14 @@ function PlanTableTr({element, index, getPlans}) {
     }
   }
 
-  return (<tr>
+  return (<tr className={element.is_do ? "plan_done" : ""}>
     <td>{index + 1}</td>
     <td>{element.plan}</td>
     <td>
-        <button className='is_do-btn' onClick={(evt) => {
+        <button className='is_do-btn' aria-label="Bajarildi deb belgilash" onClick={(evt) => {
             evt.preventDefault()
             changeIsDo(element.firebaseKey, element.is_do)
-        }}>{element.is_do ? "+" : "-"}</button>
+        }} title={element.is_do ? "Bajarildi" : "Bajarilmagan"}>{element.is_do ? "✓" : ""}</button>
         <button className='table_delete' onClick={(evt) => {
             evt.preventDefault()
             deletePlan(element.firebaseKey)

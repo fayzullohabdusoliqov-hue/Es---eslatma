@@ -1,36 +1,43 @@
 .site__header{
     background: var(--bg-secondary);
-    box-shadow: var(--shadow-md);
-    border: 2px solid var(--border-color);
-    border-radius: 25px;
-    margin: 8px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    min-width: 0;
 }
 .header__wrapper{
-    padding: 0 15px;
+    padding: 0 14px;
     width: 100%;
     height: 100%;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 12px;
 }
 .header__content{
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 12px;
+    min-width: 0;
 }
 .header_title{
     color: var(--text-primary);
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.2;
 }
 .header_text{
     color: var(--text-secondary);
+    font-size: 13px;
 }
 .header_logo{
     background: var(--primary);
-    width: 50px;
-    height: 50px;
-    border-radius: 15px;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 auto;
+    border-radius: 13px;
     cursor: pointer;
     transition: var(--transition);
     padding: 2px;
@@ -39,10 +46,11 @@
     background: var(--primary-hover);
 }
 .header_btn{
-    background: var(--primary);
-    width: 50px;
-    height: 50px;
-    border-radius: 15px;
+    background: var(--bg-tertiary);
+    width: 44px;
+    height: 44px;
+    flex: 0 0 auto;
+    border-radius: 13px;
     cursor: pointer;
     transition: var(--transition);
     border: none;
@@ -51,6 +59,40 @@
     align-items: center;
     justify-content: center;
 }
+/* belgi oq rangda chizilgan, qorong'i fonda biroz xiralashtiriladi */
+.header_btn img{
+    width: 22px;
+    height: 22px;
+    filter: opacity(0.7);
+    transition: var(--transition);
+}
 .header_btn:hover{
-    background: var(--primary-hover);
+    background: var(--primary-soft);
+}
+.header_btn:hover img{
+    opacity: 1;
+}
+
+@media (max-width: 768px) {
+    .site__header{
+        border-radius: 18px;
+    }
+    .header__wrapper{
+        padding: 0 10px;
+    }
+    .header_logo{
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+    }
+    .header_title{
+        font-size: 17px;
+    }
+    .header_text{
+        font-size: 12px;
+    }
+    /* telefonda menyu doim pastda turadi, ochish tugmasi kerak emas */
+    .header_btn{
+        display: none;
+    }
 }

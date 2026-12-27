@@ -3,100 +3,173 @@
     flex-direction: column;
     gap: 12px;
 }
+.drafting__empty {
+    padding: 40px 16px;
+    border: 1px dashed var(--border-color);
+    border-radius: var(--radius-md);
+    text-align: center;
+    font-size: 14px;
+}
 .drafting__item {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 15px 20px;
+    gap: 14px;
+    padding: 12px 16px;
 
     background: var(--bg-primary);
     border: 1px solid var(--border-color);
-    border-radius: 10px;
+    border-radius: var(--radius-md);
     color: var(--text-primary);
     font-size: 15px;
     transition: var(--transition);
 }
 .drafting__item:hover {
-    border-color: var(--primary);
-    background: #eeedff;
+    border-color: var(--secondary);
 }
 .detail__content{
     display: flex;
     align-items: center;
     justify-content: flex-start;
-    gap: 10px;
+    gap: 12px;
+    min-width: 0;
 }
 .detail_index{
-    background: var(--info);
-    color: white;
-    width: 50px;
-    height: 50px;
-    border: 2px solid var(--border-color);
+    background: var(--primary-soft);
+    color: var(--primary);
+    width: 40px;
+    height: 40px;
+    flex: 0 0 auto;
     border-radius: 50%;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    font-size: larger;
-    font-weight: 800;
+    font-size: 15px;
+    font-weight: 700;
 }
-.detail_strong{
-    background: var(--info);
-    color: white;
-    height: 50px;
-    padding: 0 20px;
-    border: 2px solid var(--border-color);
-    border-radius: 10px;
+.drafting__item .detail_strong{
+    background: var(--info-soft);
+    color: var(--info);
+    height: 32px;
+    padding: 0 12px;
+    flex: 0 0 auto;
+    border-radius: 8px;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    font-size: larger;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.detail_subtitle{
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 .detail__btns{
     display: flex;
     align-items: center;
     justify-content: flex-end;
     gap: 8px;
+    flex: 0 0 auto;
 }
 .detail_btn{
-    padding: 8px 20px;
-    border-radius: 8px;
-    border: 2px solid var(--border-color);
-    color:white;
-    box-shadow: var(--shadow);
-    outline: none;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: var(--radius-sm);
+    border: none;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: var(--transition);
 }
 .detail_btn:nth-child(1){
+    background: var(--info-soft);
+    color: var(--info);
+}
+.detail_btn:nth-child(1):hover{
     background: var(--info);
+    color: var(--on-accent);
 }
 .detail_btn:nth-child(2){
+    background: var(--warning-soft);
+    color: var(--warning);
+}
+.detail_btn:nth-child(2):hover{
     background: var(--warning);
+    color: var(--on-accent);
 }
 .detail_btn:nth-child(3){
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+.detail_btn:nth-child(3):hover{
     background: var(--danger);
+    color: var(--on-accent);
 }
 .detail__btn{
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 5px;
+    gap: 8px;
+    margin-top: 8px;
+}
+.drafting_delete-page,
+.drafting_patch-page{
+    width: 50%;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: capitalize;
+    overflow-wrap: anywhere;
+    transition: var(--transition);
 }
 .drafting_delete-page{
+    border: 1px solid var(--danger);
+    color: var(--danger);
+}
+.drafting_delete-page:hover{
     background: var(--danger);
-    border: 2px solid var(--border-color);
-    color: white;
-    width: 50%;
-    height: 45px;
-    border-radius: 15px;
+    color: var(--on-accent);
 }
 .drafting_patch-page{
+    border: 1px solid var(--warning);
+    color: var(--warning);
+}
+.drafting_patch-page:hover{
     background: var(--warning);
-    border: 2px solid var(--border-color);
-    color: white;
-    width: 50%;
-    height: 45px;
-    border-radius: 15px;
+    color: var(--on-accent);
+}
+
+/* Telefon: tugmalar matn ostiga tushadi */
+@media (max-width: 768px) {
+    .drafting__item {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 12px;
+    }
+    .detail__content {
+        flex-wrap: wrap;
+    }
+    .detail_subtitle {
+        flex: 1 1 100%;
+    }
+    .detail__btns {
+        justify-content: stretch;
+    }
+    .detail_btn {
+        flex: 1 1 0;
+        height: 40px;
+        padding: 0 6px;
+    }
 }

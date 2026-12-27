@@ -17,6 +17,21 @@ function getWeatherInfo(code, isDay = 1) {
   return { icon: "🌤️", title: "Noma'lum" }
 }
 
+const DAYS = ["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"]
+const MONTHS = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"]
+
+// Sana va vaqtni brauzer tiliga bog'liq bo'lmagan holda o'zbekcha chiqaradi
+function formatDay(date) {
+  return DAYS[new Date(date).getDay()]
+}
+function formatDate(date) {
+  const d = new Date(date)
+  return `${d.getDate()}-${MONTHS[d.getMonth()]}`
+}
+function formatHour(date) {
+  return `${String(new Date(date).getHours()).padStart(2, "0")}:00`
+}
+
 function Weather() {
   const [weather, setWeather] = useState(null)
   const [loading, setLoading] = useState(false)
@@ -104,11 +119,8 @@ function Weather() {
   const current = weather.current
   const currentInfo = getWeatherInfo(current.weather_code, current.is_day)
   const nextHours = hourly.filter(el => new Date(el.time) >= new Date(time.getFullYear(), time.getMonth(), time.getDate(), time.getHours())).slice(0, 24)
-  const today = new Date().toLocaleDateString("uz-UZ", {
-    weekday: "long",
-    day: "numeric",
-    month: "long"
-  })
+  const today = `${formatDate(time)}, ${formatDay(time).toLowerCase()}`
+  const todayWeather = week[0]
 
   return (<main className="site__main weather__main">
       <section className="weather__header">
@@ -128,15 +140,16 @@ function Weather() {
       <section className="weather__hero">
         <div className="weather__hero-left">
           <span className="weather__label">HOZIRGI OB-HAVO</span>
-          <h1 className='hero_title'>{currentInfo.title}: {Math.round(current.temperature_2m)}°</h1>
-          <p className='hero_text'>His qilinishi: {Math.round(current.apparent_temperature)}°C</p>
+          <strong className="weather__temperature">{Math.round(current.temperature_2m)}°</strong>
+          <h2 className='weather__condition'>{currentInfo.title}</h2>
+          <p className='weather__feels'>His qilinishi: {Math.round(current.apparent_temperature)}°C</p>
         </div>
 
-        <div className="weather__hero-right">
-          <div className="weather__hero-icon">
-            {currentInfo.icon}
-          </div>
+        <div className="weather__hero-icon">
+          {currentInfo.icon}
+        </div>
 
+        <div className="weather__hero-stats">
           <div className="weather__rain">
             <span>🌧️</span>
             <div>
@@ -144,8 +157,16 @@ function Weather() {
               <small>Yog'ingarchilik ehtimoli</small>
             </div>
           </div>
+          {
+            todayWeather && <div className="weather__rain">
+              <span>🌡️</span>
+              <div>
+                <strong>{Math.round(todayWeather.temperature_2m_max)}° / {Math.round(todayWeather.temperature_2m_min)}°</strong>
+                <small>Bugun eng yuqori / past</small>
+              </div>
+            </div>
+          }
         </div>
-
       </section>
       <section className="weather__details">
         <div className="weather__section-title">
@@ -189,21 +210,14 @@ function Weather() {
             <div className={`hourly__card ${index === 0 ? "hourly__active" : ""}`} key={el.time}>
 
               <span className="hourly__time">
-                {index === 0 ? "Hozir" : new Date(el.time).toLocaleTimeString("uz-UZ", {
-                  hour: "2-digit",
-                  minute: "2-digit"
-                })}
+                {index === 0 ? "Hozir" : formatHour(el.time)}
               </span>
-
-              <span className="hourly__icon">🌧️</span>
-
-              <strong>{el.rain}%</strong>
 
               <div className="hourly__progress">
                 <div style={{ height: `${el.rain}%` }}></div>
               </div>
 
-              <small>Yomg'ir</small>
+              <strong>{el.rain}%</strong>
 
             </div>
           ))}
@@ -217,22 +231,18 @@ function Weather() {
         <div className="week__container">
           {week.map((el, index) => {
             const info = getWeatherInfo(el.weather_code)
+            const day = `${el.date}T00:00`
 
             return (
               <div className="week__card" key={el.date}>
 
                 <div className="week__day">
                   <strong>
-                    {index === 0 ? "Bugun" : new Date(el.date).toLocaleDateString("uz-UZ", {
-                      weekday: "long"
-                    })}
+                    {index === 0 ? "Bugun" : formatDay(day)}
                   </strong>
 
                   <small>
-                    {new Date(el.date).toLocaleDateString("uz-UZ", {
-                      day: "numeric",
-                      month: "short"
-                    })}
+                    {formatDate(day)}
                   </small>
                 </div>
 

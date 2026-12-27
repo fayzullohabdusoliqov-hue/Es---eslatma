@@ -1,342 +1,445 @@
+/* ===== Ob-havo sahifasi ===== */
 .weather__main {
     display: flex;
     flex-direction: column;
-    gap: 25px;
-    padding: 25px;
+    gap: 28px;
 }
+
+/* Sarlavha */
 .weather__header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
+    flex-wrap: wrap;
+    gap: 16px;
 }
 .weather__header h1 {
     font-size: 28px;
-    margin: 5px 0;
+    line-height: 1.2;
+    margin: 4px 0;
 }
 .weather__header p {
-    color: var(--text-secondary);
-    margin: 0;
+    font-size: 14px;
 }
 .weather__subtitle,
 .weather__label {
     color: var(--primary);
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
-    letter-spacing: 1px;
+    letter-spacing: 1.2px;
 }
 .weather__date {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 14px 18px;
-    background: var(--bg-secondary);
+    padding: 12px 16px;
+    background: var(--bg-primary);
     border: 1px solid var(--border-color);
-    border-radius: 14px;
-    box-shadow: var(--shadow-sm);
+    border-radius: var(--radius-md);
 }
 .weather__date > span {
-    font-size: 25px;
+    font-size: 22px;
 }
 .weather__date div {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 3px;
+}
+.weather__date strong {
+    font-size: 14px;
+    color: var(--text-primary);
 }
 .weather__date small {
+    font-size: 12px;
     color: var(--text-secondary);
 }
 
+/* Hozirgi ob-havo */
 .weather__hero {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+        "left icon"
+        "stats stats";
     align-items: center;
-    min-height: 250px;
-    padding: 35px 45px;
-    border-radius: 22px;
-    background: linear-gradient(120deg, #6c63ff, #8d85ff);
+    gap: 24px 32px;
+    padding: 32px 36px;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, #1b3157 0%, #2d4f8c 100%);
     color: white;
-    box-shadow: var(--shadow-md);
     overflow: hidden;
 }
 .weather__hero-left {
+    grid-area: left;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
+    min-width: 0;
 }
 .weather__hero .weather__label {
-    color: rgba(255,255,255,.8);
+    color: rgba(255, 255, 255, 0.85);
 }
 .weather__temperature {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-.weather__temperature h2 {
-    font-size: 75px;
+    font-size: 84px;
+    font-weight: 700;
     line-height: 1;
-    margin: 10px 0;
+    letter-spacing: -2px;
+    margin-top: 6px;
 }
-.weather__temperature span {
-    font-size: 65px;
-}
-.weather__hero-left h1 {
-    font-size: 36px;
+.weather__condition {
+    font-size: 24px;
+    font-weight: 600;
     color: white;
-    margin: 0;
 }
-.weather__hero-left p {
-    margin: 5px 0;
-    color: rgba(255,255,255,.85);
-}
-.weather__hero-left > small {
-    color: rgba(255,255,255,.7);
-}
-.weather__hero-right {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
+.weather__feels {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.9);
 }
 .weather__hero-icon {
-    font-size: 100px;
-    filter: drop-shadow(0 5px 10px rgba(0,0,0,.12));
+    grid-area: icon;
+    font-size: 110px;
+    line-height: 1;
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.15));
+}
+.weather__hero-stats {
+    grid-area: stats;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 .weather__rain {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 13px 20px;
-    background: rgba(255,255,255,.16);
-    border: 1px solid rgba(255,255,255,.2);
-    border-radius: 14px;
+    padding: 12px 18px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-md);
 }
 .weather__rain > span {
-    font-size: 27px;
+    font-size: 24px;
 }
 .weather__rain div {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 2px;
 }
 .weather__rain strong {
-    font-size: 21px;
+    font-size: 18px;
 }
 .weather__rain small {
-    font-size: 11px;
-    color: rgba(255,255,255,.8);
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.92);
 }
 
+/* Bo'lim sarlavhalari */
 .weather__section-title {
-    margin-bottom: 16px;
+    margin-bottom: 14px;
 }
 .weather__section-title h2 {
-    font-size: 21px;
-    margin: 0 0 6px;
+    font-size: 19px;
+    margin-bottom: 4px;
 }
 .weather__section-title p {
     font-size: 13px;
-    color: var(--text-secondary);
-    margin: 0;
 }
 
+/* Ko'rsatkichlar */
 .weather__details-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 15px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
 }
 .weather__detail-card {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding: 20px;
-    background: var(--bg-secondary);
+    gap: 8px;
+    padding: 18px;
+    background: var(--bg-primary);
     border: 1px solid var(--border-color);
-    border-radius: 16px;
-    box-shadow: var(--shadow-sm);
+    border-radius: var(--radius-md);
     transition: var(--transition);
+    min-width: 0;
 }
-
 .weather__detail-card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-md);
+    border-color: var(--secondary);
 }
-
 .detail__icon {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 43px;
-    height: 43px;
-    background: rgba(108,99,255,.1);
+    width: 42px;
+    height: 42px;
+    margin-bottom: 4px;
+    background: var(--primary-soft);
     border-radius: 12px;
-    font-size: 23px;
+    font-size: 21px;
 }
 .weather__detail-card > span {
     font-size: 13px;
     color: var(--text-secondary);
 }
 .weather__detail-card > strong {
-    font-size: 25px;
+    font-size: 24px;
+    color: var(--text-primary);
 }
 .weather__detail-card strong small {
     font-size: 13px;
-    font-weight: 400;
+    font-weight: 500;
+    color: var(--text-secondary);
 }
 .weather__detail-card > small {
     color: var(--text-secondary);
-    font-size: 11px;
+    font-size: 12px;
 }
 
+/* Soatlik prognoz: yonga suriladi */
 .hourly__container {
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    gap: 10px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+}
+.hourly__container::-webkit-scrollbar {
+    height: 6px;
+}
+.hourly__container::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 10px;
 }
 .hourly__card {
-    flex: 0 0 105px;
-    min-height: 175px;
+    flex: 0 0 72px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 15px 10px;
-    background: var(--bg-secondary);
+    gap: 10px;
+    padding: 14px 8px;
+    background: var(--bg-primary);
     border: 1px solid var(--border-color);
-    border-radius: 15px;
-    box-shadow: var(--shadow-sm);
+    border-radius: var(--radius-md);
+    scroll-snap-align: start;
 }
 .hourly__active {
-    background: rgba(108,99,255,.09);
-    border: 1px solid var(--primary);
+    background: var(--primary-soft);
+    border-color: var(--primary);
 }
 .hourly__time {
     font-size: 12px;
     font-weight: 600;
+    color: var(--text-secondary);
 }
-.hourly__icon {
-    font-size: 27px;
-}
-.hourly__card > strong {
+.hourly__active .hourly__time {
     color: var(--primary);
-    font-size: 18px;
 }
 .hourly__progress {
-    width: 7px;
-    height: 35px;
+    width: 8px;
+    height: 56px;
     background: var(--bg-tertiary);
     border-radius: 10px;
     overflow: hidden;
     display: flex;
-    align-items: end;
+    align-items: flex-end;
 }
 .hourly__progress div {
     width: 100%;
-    background: var(--primary);
+    background: var(--info);
     border-radius: 10px;
 }
-.hourly__card > small {
-    color: var(--text-secondary);
-    font-size: 10px;
+.hourly__card > strong {
+    color: var(--text-primary);
+    font-size: 14px;
 }
 
+/* Haftalik prognoz */
 .week__container {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
 }
-
 .week__card {
     display: grid;
-    grid-template-columns: 1.2fr 1.4fr 1fr .7fr 1fr;
+    grid-template-columns: 1.1fr 1.5fr 0.9fr 0.7fr 1fr;
     align-items: center;
-    gap: 15px;
-    padding: 16px 20px;
-    background: var(--bg-secondary);
+    gap: 14px;
+    padding: 14px 18px;
+    background: var(--bg-primary);
     border: 1px solid var(--border-color);
-    border-radius: 14px;
-    box-shadow: var(--shadow-sm);
+    border-radius: var(--radius-md);
     transition: var(--transition);
 }
 .week__card:hover {
-    border-color: var(--primary);
-    transform: translateX(3px);
+    border-color: var(--secondary);
+}
+.week__card:first-child {
+    background: var(--primary-soft);
+    border-color: transparent;
 }
 .week__day {
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 4px;
+    min-width: 0;
 }
 .week__day strong {
-    text-transform: capitalize;
     font-size: 14px;
+    color: var(--text-primary);
 }
 .week__day small,
 .week__weather small {
     color: var(--text-secondary);
     font-size: 12px;
 }
-
 .week__weather {
     display: flex;
     align-items: center;
     gap: 10px;
+    min-width: 0;
 }
 .week__weather > span {
-    font-size: 25px;
+    font-size: 24px;
 }
 .week__temperature {
     display: flex;
-    align-items: center;
-    gap: 15px;
+    align-items: baseline;
+    gap: 10px;
 }
 .week__temperature strong {
     font-size: 17px;
+    color: var(--text-primary);
 }
 .week__temperature span {
+    font-size: 14px;
     color: var(--text-secondary);
 }
 .week__rain {
     display: flex;
     align-items: center;
-    gap: 7px;
-    color: var(--primary);
+    gap: 6px;
+    color: var(--info);
     font-size: 13px;
 }
 .week__extra {
     display: flex;
     flex-direction: column;
-    gap: 5px;
-    font-size: 11px;
+    gap: 4px;
+    font-size: 12px;
     color: var(--text-secondary);
 }
 
+/* Xatolik holati */
 .weather__error {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 400px;
-    gap: 15px;
-    background: var(--bg-secondary);
-    border-radius: 18px;
+    text-align: center;
+    min-height: 360px;
+    gap: 14px;
+    padding: 20px;
 }
-
 .weather__error > span {
-    font-size: 45px;
+    font-size: 44px;
 }
-
+.weather__error h2 {
+    font-size: 18px;
+}
 .weather__error button {
     border: none;
     background: var(--primary);
-    color: white;
-    padding: 12px 25px;
-    border-radius: 10px;
-    cursor: pointer;
+    color: var(--on-accent);
+    font-weight: 600;
+    padding: 12px 24px;
+    border-radius: var(--radius-sm);
     transition: var(--transition);
 }
-
 .weather__error button:hover {
     background: var(--primary-hover);
+}
+
+/* Planshet */
+@media (max-width: 1100px) {
+    .weather__details-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .week__card {
+        grid-template-columns: 1.1fr 1.5fr 0.9fr 0.7fr;
+    }
+    .week__extra {
+        display: none;
+    }
+}
+
+/* Telefon */
+@media (max-width: 768px) {
+    .weather__main {
+        gap: 22px;
+    }
+    .weather__header h1 {
+        font-size: 24px;
+    }
+    .weather__date {
+        width: 100%;
+        padding: 10px 14px;
+    }
+    .weather__hero {
+        gap: 18px 12px;
+        padding: 22px 20px;
+        border-radius: 18px;
+    }
+    .weather__temperature {
+        font-size: 68px;
+    }
+    .weather__condition {
+        font-size: 20px;
+    }
+    .weather__hero-icon {
+        font-size: 76px;
+    }
+    .weather__hero-stats {
+        gap: 8px;
+    }
+    .weather__rain {
+        flex: 1 1 100%;
+        padding: 10px 14px;
+    }
+    .weather__details-grid {
+        gap: 10px;
+    }
+    .weather__detail-card {
+        padding: 14px;
+        gap: 6px;
+    }
+    .weather__detail-card > strong {
+        font-size: 21px;
+    }
+    .detail__icon {
+        width: 38px;
+        height: 38px;
+        font-size: 19px;
+    }
+    .hourly__card {
+        flex-basis: 64px;
+    }
+    .week__card {
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        grid-template-areas:
+            "day weather temp"
+            "rain extra extra";
+        gap: 10px 14px;
+        padding: 12px 14px;
+    }
+    .week__day { grid-area: day; }
+    .week__weather { grid-area: weather; }
+    .week__weather small { display: none; }
+    .week__temperature { grid-area: temp; min-width: 62px; justify-content: flex-end; }
+    .week__rain { grid-area: rain; }
+    .week__extra {
+        grid-area: extra;
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-end;
+        gap: 14px;
+    }
 }

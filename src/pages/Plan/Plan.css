@@ -1,198 +1,187 @@
+/* ===== Namoz vaqtlari ===== */
 .hero_title {
     color: var(--text-primary);
-    font-size: 28px;
+    font-size: 24px;
     font-weight: 700;
-    margin-bottom: 25px;
+    margin-bottom: 16px;
 }
 .hero__content {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 20px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
 }
 
-
-/* PLAN */
+/* ===== Rejalar ===== */
 .plan {
     width: 100%;
     padding: 20px;
     background: var(--bg-secondary);
     border: 1px solid var(--border-color);
-    border-radius: 10px;
+    border-radius: var(--radius-md);
 }
-
 .plan__head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 20px;
+    gap: 12px;
+    margin-bottom: 16px;
 }
-
 .plan_title {
-    font-size: 20px;
-    font-weight: 600;
+    font-size: 19px;
+    font-weight: 700;
     color: var(--text-primary);
 }
-
 .plan_btn {
-    padding: 9px 16px;
-    border: 1px solid var(--border-color);
-    border-radius: 7px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: var(--radius-sm);
     background: var(--primary);
-    color: white;
+    color: var(--on-accent);
     font-size: 14px;
-    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transition);
+}
+.plan_btn:hover {
+    background: var(--primary-hover);
 }
 
-/* TABLE */
+/* Jadval */
 .plan__table {
     width: 100%;
     border-collapse: collapse;
     text-align: left;
 }
-
-.table__head {
-    background: var(--bg-tertiary);
-}
-
 .plan__table th {
-    padding: 13px 15px;
+    padding: 11px 14px;
+    background: var(--bg-tertiary);
     color: var(--text-secondary);
-    font-size: 13px;
-    font-weight: 500;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
 }
-
+.plan__table th:first-child {
+    width: 56px;
+    border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+}
+.plan__table th:last-child {
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+.plan__table th:last-child,
+.plan__table td:last-child {
+    width: 1%;
+    white-space: nowrap;
+    text-align: right;
+}
 .plan__table td {
-    padding: 14px 15px;
+    padding: 12px 14px;
     border-bottom: 1px solid var(--border-color);
     color: var(--text-primary);
     font-size: 14px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    vertical-align: middle;
 }
-
+.table__body td:first-child {
+    color: var(--text-secondary);
+}
 .table__body tr:hover {
     background: var(--bg-primary);
 }
-
-.table__body td:first-child button {
-    width: 28px;
-    height: 28px;
-    border: 1px solid var(--border-color);
-    border-radius: 6px;
-    background: var(--bg-tertiary);
-    color: var(--text-primary);
-    cursor: pointer;
+/* bajarilgan reja */
+.table__body tr.plan_done td:nth-child(2) {
+    color: var(--text-secondary);
+    text-decoration: line-through;
 }
-
 .is_do-btn {
-    width: 30px;
-    height: 30px;
-    border: 1px solid var(--border-color);
-    border-radius: 6px;
-    background: var(--bg-tertiary);
-    color: var(--text-primary);
-    font-size: 16px;
-    cursor: pointer;
+    width: 34px;
+    height: 34px;
+    margin-right: 8px;
+    border: 1.5px solid var(--border-color);
+    border-radius: 50%;
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    font-size: 15px;
+    font-weight: 700;
+    vertical-align: middle;
+    transition: var(--transition);
 }
-
+.is_do-btn:hover {
+    border-color: var(--success);
+    color: var(--success);
+}
+.plan_done .is_do-btn {
+    background: var(--success);
+    border-color: var(--success);
+    color: var(--on-accent);
+}
 .table__foot td {
-    padding: 15px;
+    padding: 14px;
+    border-bottom: none;
     color: var(--text-secondary);
     font-size: 13px;
 }
-
 .table_delete {
-    padding: 8px 13px;
-    border: 1px solid var(--border-color);
-    border-radius: 6px;
-    background: var(--danger);
-    color: white;
+    height: 34px;
+    padding: 0 14px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: var(--danger-soft);
+    color: var(--danger);
     font-size: 13px;
-    cursor: pointer;
+    font-weight: 600;
+    vertical-align: middle;
+    transition: var(--transition);
+}
+.table_delete:hover {
+    background: var(--danger);
+    color: var(--on-accent);
 }
 
-/* MODAL BACKGROUND */
-.bg__form {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    right: 0;
-    left: 0;
-    z-index: 100;
-    background: rgba(30, 30, 30, 0.25);
-}
-
-/* FORM */
+/* Reja qo'shish oynasi */
 .plan__form {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    z-index: 1001;
-    width: 400px;
+    width: 100%;
+    max-width: 420px;
     padding: 22px;
-    transform: translate(-50%, -50%);
     background: var(--bg-secondary);
     border: 1px solid var(--border-color);
-    border-radius: 10px;
+    border-radius: 18px;
     box-shadow: var(--shadow-md);
 }
 
-.form__head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 22px;
+/* Planshet */
+@media (max-width: 1100px) {
+    .hero__content {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
 }
 
-.form_title {
-    color: var(--text-primary);
-    font-size: 19px;
-    font-weight: 600;
-}
-
-.form_close {
-    width: 30px;
-    height: 30px;
-    border: none;
-    border-radius: 5px;
-    background: var(--bg-tertiary);
-    color: var(--text-secondary);
-    font-size: 22px;
-    cursor: pointer;
-}
-
-.form__body {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-    margin-bottom: 20px;
-}
-
-.form_label {
-    color: var(--text-secondary);
-    font-size: 13px;
-}
-
-.form_input {
-    width: 100%;
-    padding: 11px 12px;
-    outline: none;
-    border: 1px solid var(--border-color);
-    border-radius: 6px;
-    background: var(--bg-primary);
-    color: var(--text-primary);
-    font-size: 14px;
-}
-
-.form_input:focus {
-    border-color: #a0a3ad;
-}
-
-.submit_btn {
-    width: 100%;
-    padding: 11px;
-    border: 1px solid var(--border-color);
-    border-radius: 6px;
-    background: var(--primary);
-    color: white;
-    font-size: 14px;
-    cursor: pointer;
+/* Telefon */
+@media (max-width: 768px) {
+    .hero_title {
+        font-size: 21px;
+        margin-bottom: 12px;
+    }
+    .hero__content {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+    .plan {
+        padding: 14px;
+    }
+    .plan__table th,
+    .plan__table td {
+        padding: 10px 8px;
+    }
+    .plan__table th:first-child {
+        width: 34px;
+    }
+    .is_do-btn {
+        margin-right: 6px;
+    }
+    .table_delete {
+        padding: 0 10px;
+    }
+    .table__foot td {
+        padding: 12px 8px;
+    }
 }

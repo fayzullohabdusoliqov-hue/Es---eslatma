@@ -138,6 +138,10 @@ function DraftingChildrens({firebaseKey}) {
       </div>
       ))}
       {
+        firebaseKey != "" && draftings && !draftings?.draftings?.length &&
+          <p className="drafting__empty">Bu bo'limda hozircha eslatma yo'q. Yuqoridagi tugma orqali qo'shing.</p>
+      }
+      {
         firebaseKey != "" ? 
           <div className="detail__btn">
             <button className="drafting_patch-page" onClick={(evt) => {
@@ -146,7 +150,9 @@ function DraftingChildrens({firebaseKey}) {
             }}>{draftings?.name} o'zgartirish</button>
             <button className="drafting_delete-page" onClick={(evt) => {
               evt.preventDefault()
-              deleteDraftings()
+              if(window.confirm(`"${draftings?.name}" bo'limi butunlay o'chirilsinmi?`)){
+                deleteDraftings()
+              }
             }}>{draftings?.name} o'chirish</button>
           </div>
         : <></>

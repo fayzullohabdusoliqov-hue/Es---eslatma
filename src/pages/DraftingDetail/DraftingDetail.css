@@ -1,41 +1,58 @@
+.detail_back {
+    align-self: flex-start;
+    height: 36px;
+    padding: 0 14px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+.detail_back:hover {
+    background: var(--primary-soft);
+    color: var(--primary);
+}
 .detail__head {
     display: flex;
     flex-direction: column;
-    padding-bottom: 20px;
+    gap: 6px;
+    padding-bottom: 16px;
     border-bottom: 1px solid var(--border-color);
 }
-
 .detail_title {
-    font-size: 25px;
+    font-size: 24px;
     font-weight: 700;
     color: var(--text-primary);
+    text-transform: capitalize;
     overflow-wrap: anywhere;
 }
-
 .detail_text {
     font-size: 15px;
     color: var(--text-secondary);
     overflow-wrap: anywhere;
 }
-
 .detail__body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
     min-height: 200px;
-    padding: 24px;
+    padding: 22px;
     background: var(--bg-primary);
     border: 1px solid var(--border-color);
-    border-radius: 14px;
+    border-radius: var(--radius-md);
 }
-
 .detail_drafting {
     font-size: 16px;
-    line-height: 1.9;
+    line-height: 1.8;
     color: var(--text-primary);
     white-space: pre-wrap;
     overflow-wrap: anywhere;
 }
 .detail_img{
     width: 100%;
-    border-radius: 30px;
+    border-radius: var(--radius-md);
 }
 
 /* Footer */
@@ -43,33 +60,61 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-top: 5px;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 4px;
 }
 .detail__days{
     display: flex;
     align-items: center;
     justify-content: flex-start;
-    gap: 10px;
+    gap: 8px;
+}
+.detail_btn-days,
+.active-days{
+    height: 40px;
+    padding: 0 18px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 600;
+    transition: var(--transition);
 }
 .detail_btn-days{
     background: var(--bg-primary);
-    padding: 10px 20px;
-    border: 2px solid var(--border-color);
-    border-radius: 10px;
+    border: 1px solid var(--border-color);
     color: var(--text-secondary);
+}
+.detail_btn-days:hover{
+    border-color: var(--primary);
+    color: var(--primary);
 }
 .active-days{
     background: var(--primary);
-    padding: 10px 20px;
-    border: 2px solid var(--border-color);
-    border-radius: 10px;
-    color: white;
+    border: 1px solid var(--primary);
+    color: var(--on-accent);
 }
-.detail_strong {
-    padding: 9px 15px;
-    border-radius: 8px;
-    background: rgba(108, 99, 255, 0.1);
+.detail__foot .detail_strong {
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--primary-soft);
     color: var(--primary);
     font-size: 13px;
     font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .detail_title {
+        font-size: 21px;
+    }
+    .detail__body {
+        padding: 16px;
+    }
+    .detail__days {
+        flex: 1 1 100%;
+    }
+    .detail_btn-days,
+    .active-days {
+        flex: 1 1 0;
+        padding: 0 8px;
+    }
 }

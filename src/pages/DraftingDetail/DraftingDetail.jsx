@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import "./DraftingDetail.css"
 
 function DraftingDetail() {
@@ -7,6 +7,7 @@ function DraftingDetail() {
   const [draftings, setDarftings] = useState({})
   const [drafting, setDrafting] = useState({})
   const params = useParams()
+  const navigate = useNavigate()
 
   async function getDrafting(){
     try{
@@ -65,6 +66,7 @@ function DraftingDetail() {
 
   return (<main className='site__main'>
     <section className="drafting__detail">
+      <button className="detail_back" onClick={() => navigate("/layout/drafting")}>← Orqaga</button>
       <div className="detail__head">
         <h1 className="detail_title">{params.name}</h1>
         <p className="detail_text">{drafting.comment}</p>

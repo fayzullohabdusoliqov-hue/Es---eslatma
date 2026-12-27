@@ -1,20 +1,24 @@
 {
-  "name": "Mening Do'konim",
-  "short_name": "Do'kon",
-  "start_url": "/",
+  "name": "ES - Eslatma",
+  "short_name": "Eslatma",
+  "id": "/",
+  "start_url": "/layout/home",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#0d6efd",
+  "background_color": "#0d1014",
+  "theme_color": "#0d1014",
   "icons": [
-    {
-      "src": "./public/icon/logo.png",
-      "sizes": "192x192",
-      "type": "image/png"
+    { 
+      "src": "./public/icon/icon-192.webp", 
+      "sizes": "192x192", 
+      "type": "image/webp", 
+      "purpose": "any" 
     },
-    {
-      "src": "./public/icon/logo.png",
-      "sizes": "512x512",
-      "type": "image/png"
+    { 
+      "src": "./public/icon/icon-512.webp", 
+      "sizes": "512x512", 
+      "type": "image/webp", 
+      "purpose": "any" 
     }
   ]
 }

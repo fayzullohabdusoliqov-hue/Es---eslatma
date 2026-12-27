@@ -1,41 +1,59 @@
-.site__layout-open{
-    display: grid;
-    grid-template-columns: 300px 1fr;
-    grid-template-rows: 100px 1fr;
-    gap: 5px;
-    height: 100vh;
-    transition: 1s;
-}
+.site__layout-open,
 .site__layout-close{
     display: grid;
-    grid-template-columns: 85px 1fr;
-    grid-template-rows: 100px 1fr;
-    gap: 5px;
+    grid-template-rows: 72px minmax(0, 1fr);
+    gap: 12px;
     height: 100vh;
-    transition: 1s;
+    height: 100dvh;
+    padding: 12px;
+    transition: grid-template-columns 0.3s ease;
+}
+.site__layout-open{
+    grid-template-columns: 240px minmax(0, 1fr);
+}
+.site__layout-close{
+    grid-template-columns: 72px minmax(0, 1fr);
 }
 .site__header{
-    display: grid;
     grid-column: 1/3;
     grid-row: 1/2;
 }
-.site__sidebar{
-    display: grid;
+.site__sidebar-open,
+.site__sidebar-close{
     grid-column: 1/2;
     grid-row: 2/3;
 }
 .site__main{
-    display: grid;
     grid-column: 2/3;
     grid-row: 2/3;
 
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    min-width: 0;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+
     background: var(--bg-secondary);
-    margin: 0 20px 20px 0;
-    border-radius: 20px;
-    border: 2px solid var(--border-color);
-    box-shadow: var(--shadow-md);
-    padding: 40px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    padding: 32px;
     position: relative;
+}
+/* ichidagi bo'limlar siqilib qolmasligi uchun */
+.site__main > *{
+    min-width: 0;
+    flex-shrink: 0;
+}
+.site__main::-webkit-scrollbar{
+    width: 8px;
+}
+.site__main::-webkit-scrollbar-thumb{
+    background: var(--border-color);
+    border-radius: 10px;
 }
 .loading__main{
     display: flex;
@@ -43,23 +61,25 @@
     justify-content: center;
 }
 .loading{
-    background: var(--bg-tertiary);
-    border-radius: 20px;
-    padding: 20px;
+    padding: 24px 32px;
     display: flex;
     align-items: center ;
     justify-content: center;
     flex-direction: column;
-    gap: 30px;
+    gap: 18px;
 }
-.loading__content{  
-    width: 180px;
-    height: 180px;
+.loading_title{
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+.loading__content{
+    width: 52px;
+    height: 52px;
     border-radius: 50%;
-    border: 10px solid transparent;
-    border-bottom-color: var(--info);
-    box-shadow: var(--shadow-sm);
-    animation: 1s infinite 0.3s load;
+    border: 5px solid var(--bg-tertiary);
+    border-bottom-color: var(--primary);
+    animation: 0.9s linear infinite load;
 }
 
 @keyframes load {
@@ -68,5 +88,45 @@
     }
     100%{
         transform: rotate(360deg);
+    }
+}
+
+/* Planshet */
+@media (max-width: 1024px) {
+    .site__layout-open{
+        grid-template-columns: 210px minmax(0, 1fr);
+    }
+    .site__main{
+        padding: 24px;
+        gap: 24px;
+    }
+}
+
+/* Telefon: menyu pastga tushadi */
+@media (max-width: 768px) {
+    .site__layout-open,
+    .site__layout-close{
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: 60px minmax(0, 1fr) auto;
+        gap: 8px;
+        padding: 8px;
+        padding-top: max(8px, env(safe-area-inset-top));
+        padding-bottom: max(8px, env(safe-area-inset-bottom));
+    }
+    .site__header{
+        grid-column: 1/2;
+        grid-row: 1/2;
+    }
+    .site__main{
+        grid-column: 1/2;
+        grid-row: 2/3;
+        padding: 16px;
+        gap: 20px;
+        border-radius: 18px;
+    }
+    .site__sidebar-open,
+    .site__sidebar-close{
+        grid-column: 1/2;
+        grid-row: 3/4;
     }
 }
