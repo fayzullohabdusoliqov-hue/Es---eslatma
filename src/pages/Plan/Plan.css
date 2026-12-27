@@ -1,0 +1,198 @@
+.hero_title {
+    color: var(--text-primary);
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+.hero__content {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 20px;
+}
+
+
+/* PLAN */
+.plan {
+    width: 100%;
+    padding: 20px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+}
+
+.plan__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.plan_title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.plan_btn {
+    padding: 9px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+    background: var(--primary);
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* TABLE */
+.plan__table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.table__head {
+    background: var(--bg-tertiary);
+}
+
+.plan__table th {
+    padding: 13px 15px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.plan__table td {
+    padding: 14px 15px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+.table__body tr:hover {
+    background: var(--bg-primary);
+}
+
+.table__body td:first-child button {
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.is_do-btn {
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.table__foot td {
+    padding: 15px;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.table_delete {
+    padding: 8px 13px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--danger);
+    color: white;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* MODAL BACKGROUND */
+.bg__form {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    z-index: 100;
+    background: rgba(30, 30, 30, 0.25);
+}
+
+/* FORM */
+.plan__form {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: 1001;
+    width: 400px;
+    padding: 22px;
+    transform: translate(-50%, -50%);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    box-shadow: var(--shadow-md);
+}
+
+.form__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.form_title {
+    color: var(--text-primary);
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.form_close {
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 5px;
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.form__body {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 20px;
+}
+
+.form_label {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.form_input {
+    width: 100%;
+    padding: 11px 12px;
+    outline: none;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+.form_input:focus {
+    border-color: #a0a3ad;
+}
+
+.submit_btn {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--primary);
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}

@@ -4,7 +4,6 @@ import { useNavigate } from 'react-router-dom'
 
 function DraftingChildrens({firebaseKey}) {
   const [draftings, setDraftings] = useState({})
-  const [loading, setLoading] = useState(false)
   const [isOpenModal, setIsOpenModal] = useState(false)
   const [draftingsName, setDraftingsName] = useState("")
   const [newDrafting, setNewDrafting] = useState({})
@@ -15,33 +14,26 @@ function DraftingChildrens({firebaseKey}) {
 
   async function getDrafting(){
     try{
-      setLoading(true)
       const res = await fetch(`https://es-eslatma-default-rtdb.firebaseio.com/draftings/${firebaseKey}.json`)
       const data = await res.json()
       setDraftings(data)
       setDraftingsName(data?.name)
     }catch(err){
       console.log(err.message)
-    }finally{
-      setLoading(false)
     }
   }
   async function deleteDraftings(){
     try{
-      setLoading(true)
       const res = await fetch(`https://es-eslatma-default-rtdb.firebaseio.com/draftings/${firebaseKey}.json`,{
         method: "DELETE"
       })
       const data = await res.json()
     }catch(err){
       console.log(err.message)
-    }finally{
-      setLoading(false)
     }
   }
   async function patchDraftings(){
     try{
-      setLoading(true)
       const old_res = await fetch(`https://es-eslatma-default-rtdb.firebaseio.com/draftings/${firebaseKey}.json`)
       const old_data = await old_res.json()
 
@@ -59,13 +51,10 @@ function DraftingChildrens({firebaseKey}) {
       }
     }catch(err){
       console.log(err.message)
-    }finally{
-      setLoading(false)
     }
   }
   async function deleteDrafting(deleteObject){
     try{
-      setLoading(true)
       const old_res = await fetch(`https://es-eslatma-default-rtdb.firebaseio.com/draftings/${firebaseKey}.json`)
       const old_data = await old_res.json()
       const filter = old_data?.draftings?.filter((element) => 
@@ -87,13 +76,10 @@ function DraftingChildrens({firebaseKey}) {
       }
     }catch(err){
       console.log(err.message)
-    }finally{
-      setLoading(false)
     }
   }
   async function patchDrafting(){
     try{
-      setLoading(true)
       const old_res = await fetch(`https://es-eslatma-default-rtdb.firebaseio.com/draftings/${firebaseKey}.json`)
       const old_data = await old_res.json()
       const filter = old_data?.draftings?.map((element) => 
@@ -115,22 +101,11 @@ function DraftingChildrens({firebaseKey}) {
       }
     }catch(err){
       console.log(err.message)
-    }finally{
-      setLoading(false)
     }
   }
   useEffect(() => {
     getDrafting()
   },[firebaseKey]) 
-
-  if(loading){
-    return <main className='loading__main'>
-      <section className="loading">
-        <div className="loading__content"></div>
-        <h2 className="loading_title">Yuklanvoti...</h2>
-      </section>
-    </main>
-  }
   
   return (<>
     <div className="drafting__detail">

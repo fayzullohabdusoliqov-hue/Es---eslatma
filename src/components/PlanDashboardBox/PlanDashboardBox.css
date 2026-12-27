@@ -1,0 +1,25 @@
+.hero__box {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    min-height: 130px;
+    padding: 22px;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    transition: var(--transition);
+}
+
+.hero_subtitle {
+    color: var(--text-secondary);
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.hero_strong {
+    color: var(--primary);
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
