@@ -184,4 +184,9 @@
     .table__foot td {
         padding: 12px 8px;
     }
+    .forms{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
 }

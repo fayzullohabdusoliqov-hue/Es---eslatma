@@ -50,7 +50,7 @@ function DraftingDetail() {
     }finally{
       setLoading(false)
     }
--days  }
+  }
   useEffect(() => {
     getDrafting()
   },[])

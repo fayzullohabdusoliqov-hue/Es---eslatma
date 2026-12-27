@@ -111,7 +111,7 @@ function Plan(){
         <button className="plan_btn" onClick={(evt) => {
           evt.preventDefault()
           setIsOpenModal(true)
-        }}>Qo'shish</button>
+        }}>+ Reja qo'shish</button>
       </div>
       <table className="plan__table">
         <thead className='table__head'>
@@ -163,7 +163,7 @@ function Plan(){
           <label htmlFor="plan" className="form_label">Rejangizni kiriting:</label>
           <input id='plan' type="text" ref={plan} className="form_input" autoFocus/>
         </div>
-        <button className="submit_btn">Qo'shish</button>
+        <button className="submit_btn">Jo'natish</button>
       </form>
      </section>
     }

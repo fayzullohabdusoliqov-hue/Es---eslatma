@@ -58,7 +58,7 @@
     font-weight: 600;
 }
 .sidebar_link.active .sidebar_icon{
-    filter: brightness(0) opacity(0.85);
+    filter: opacity(0.9);
 }
 
 /* Yopiq holat: faqat belgilar */

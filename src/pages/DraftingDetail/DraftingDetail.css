@@ -10,10 +10,6 @@
     font-weight: 600;
     transition: var(--transition);
 }
-.detail_back:hover {
-    background: var(--primary-soft);
-    color: var(--primary);
-}
 .detail__head {
     display: flex;
     flex-direction: column;
@@ -97,7 +93,7 @@
     padding: 10px 14px;
     border-radius: var(--radius-sm);
     background: var(--primary-soft);
-    color: var(--primary);
+    color: var(--text-secondary);
     font-size: 13px;
     font-weight: 600;
 }

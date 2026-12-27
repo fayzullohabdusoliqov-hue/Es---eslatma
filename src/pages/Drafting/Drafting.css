@@ -75,14 +75,7 @@
     gap: 9px 12px;
 }
 .drafting__form::-webkit-scrollbar {
-    width: 5px;
-}
-.drafting__form::-webkit-scrollbar-thumb {
-    background: var(--border-color);
-    border-radius: 10px;
-}
-.drafting__form::-webkit-scrollbar-thumb:hover {
-    background: var(--text-secondary);
+    display: none;
 }
 
 /* Telefon */

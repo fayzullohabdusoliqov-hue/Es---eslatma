@@ -18,9 +18,14 @@ function Drafting(){
       const res = await fetch("https://es-eslatma-default-rtdb.firebaseio.com/draftings.json")
       const json = await res.json()
       const data = Object.entries(json).map(([firebaseKey, value]) => ({firebaseKey, ...value}))
+      const page_firebaseKey = localStorage.getItem('page_firebaseKey')
+      localStorage.clear('page_firebaseKey')
       watchDates(data)
       setDraftings(data)
-      setFirebaseKey(data[0].firebaseKey)
+      setFirebaseKey(firebaseKey === "" ? 
+                      page_firebaseKey ? page_firebaseKey : data[0].firebaseKey :
+                      firebaseKey
+                    )
     }catch(err){
       console.log(err.message)
     }finally{
@@ -29,8 +34,6 @@ function Drafting(){
   }
   async function postDrafting(){
     try{
-      setLoading(true)
-
       if(isNewDraftingPage){
         const image = drafting.image ? await stringifyImage(drafting.image) : ""
         const res = await fetch("https://es-eslatma-default-rtdb.firebaseio.com/draftings.json", {
@@ -42,7 +45,7 @@ function Drafting(){
                 drafting: drafting.drafting,
                 comment: drafting.comment,
                 date: drafting.date,
-                post_message_days: drafting.date ? 1 : 0
+                post_message_days: 1
               }
             ],
             name: drafting.name
@@ -69,7 +72,7 @@ function Drafting(){
                   drafting: drafting.drafting,
                   comment: drafting.comment,
                   date: drafting.date,
-                  post_message_days: drafting.date ? 1 : 0
+                  post_message_days: 1
                 }
               ],
               name: old_data?.name
@@ -102,12 +105,9 @@ function Drafting(){
             getDraftings()
           }
         }
-
       }
     }catch(err){
       console.log(err.message)
-    }finally{
-      setLoading(false)
     }
   }
   function stringifyImage(file){
@@ -249,7 +249,7 @@ ${data.drafting}`
         }}><span className="drafting__add-plus">+</span><span className="drafting__add-text">Eslatma qo'shish</span></button>
       </div>
       <div className="drafting__body">
-        <DraftingChildrens firebaseKey={firebaseKey}/>
+        <DraftingChildrens firebaseKey={firebaseKey} getDraftings={getDraftings}/>
       </div>
     </section>
     {

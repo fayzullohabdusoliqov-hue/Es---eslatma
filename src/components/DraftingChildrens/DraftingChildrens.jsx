@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import "./DraftingChildrens.css"
 import { useNavigate } from 'react-router-dom'
 
-function DraftingChildrens({firebaseKey}) {
+function DraftingChildrens({firebaseKey, getDraftings}) {
   const [draftings, setDraftings] = useState({})
   const [isOpenModal, setIsOpenModal] = useState(false)
   const [draftingsName, setDraftingsName] = useState("")
@@ -28,6 +28,10 @@ function DraftingChildrens({firebaseKey}) {
         method: "DELETE"
       })
       const data = await res.json()
+
+      if(data){
+        getDraftings()
+      }
     }catch(err){
       console.log(err.message)
     }
@@ -47,7 +51,7 @@ function DraftingChildrens({firebaseKey}) {
       const new_data = await new_res.json()
 
       if(new_data){
-        window.location.reload()
+        getDraftings()
       }
     }catch(err){
       console.log(err.message)
@@ -72,7 +76,7 @@ function DraftingChildrens({firebaseKey}) {
       const new_data = await new_res.json()
 
       if(new_data){
-        window.location.reload()
+        getDraftings()
       }
     }catch(err){
       console.log(err.message)
@@ -97,7 +101,7 @@ function DraftingChildrens({firebaseKey}) {
       const new_data = await new_res.json()
 
       if(new_data){
-        window.location.reload()
+        getDraftings()
       }
     }catch(err){
       console.log(err.message)
@@ -121,6 +125,7 @@ function DraftingChildrens({firebaseKey}) {
         <div className="detail__btns">
           <button className="detail_btn" onClick={(evt) => {
             evt.preventDefault()
+            localStorage.setItem('page_firebaseKey', firebaseKey)
             navigate(`/layout/drafting/${draftingsName}/${index}`)
           }}>To'liq</button>
           <button className="detail_btn" onClick={(evt) => {
@@ -150,9 +155,7 @@ function DraftingChildrens({firebaseKey}) {
             }}>{draftings?.name} o'zgartirish</button>
             <button className="drafting_delete-page" onClick={(evt) => {
               evt.preventDefault()
-              if(window.confirm(`"${draftings?.name}" bo'limi butunlay o'chirilsinmi?`)){
-                deleteDraftings()
-              }
+              deleteDraftings()
             }}>{draftings?.name} o'chirish</button>
           </div>
         : <></>

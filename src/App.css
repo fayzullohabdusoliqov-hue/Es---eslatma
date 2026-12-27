@@ -14,13 +14,13 @@
     --text-secondary: #97a1af;
 
     /* asosiy button, active menu, link. */
-    --primary: #6c2efe;
+    --primary: #460096;
     /* button ustiga sichqoncha olib borilganda. */
-    --primary-hover: #8bb0ef;
+    --primary-hover: #31006a;
     /* asosiy rangning och (fon uchun) ko'rinishi */
     --primary-soft: rgba(111, 155, 232, 0.14);
     /* rangli (to'ldirilgan) tugma ustidagi yozuv */
-    --on-accent: #0d1014;
+    --on-accent: var(--text-primary);
     /* qo'shimcha aksent ranglar. */
     --secondary: #3f5f96;
     --success: #6fbf9d;
@@ -196,7 +196,7 @@ p{
 }
 .form_btn {
     background: var(--bg-tertiary);
-    color: var(--primary);
+    color: var(--text-primary);
 }
 .form_btn:hover {
     background: var(--primary-soft);

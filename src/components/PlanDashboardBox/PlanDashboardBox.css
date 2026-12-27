@@ -20,7 +20,7 @@
     font-weight: 500;
 }
 .hero_strong {
-    color: var(--primary);
+    color: var(--text-primary);
     font-size: 26px;
     font-weight: 700;
     letter-spacing: 0.5px;
